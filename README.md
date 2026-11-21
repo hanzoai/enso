@@ -1,5 +1,7 @@
 # Enso
 
+[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/hanzoai/enso&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/hanzoai/enso&ref=main&action=edit)
+
 Enso is Hanzo AI's frontier model family and the router behind `auto`: every request is
 classified, priced against what your org can serve, and answered by the model that should answer
 it. Three tiers keep their order on quality and price as the models under them change.
