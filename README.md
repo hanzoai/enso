@@ -1,8 +1,6 @@
 # Enso
 
-Enso is Hanzo AI's frontier model family and the router behind `auto`: every request is
-classified, priced against what your org can serve, and answered by the model that should answer
-it. Three tiers keep their order on quality and price as the models under them change.
+Enso is a meta-LLM: Hanzo's own small model that coordinates 500+ models for higher intelligence, faster and at lower cost. Three tiers keep their order on quality and price as the models under them change.
 
 | Model | For |
 |---|---|
