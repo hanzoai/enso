@@ -1,26 +1,28 @@
-# Enso
+# Enso 1
 
 [![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/hanzoai/enso&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/hanzoai/enso&ref=main&action=edit)
 
-Enso is Hanzo AI's frontier model family and the router behind `auto`: every request is
-classified, priced against what your org can serve, and answered by the model that should answer
-it. Three tiers keep their order on quality and price as the models under them change.
+**Enso 1** is Hanzo AI Research's learned per-request adaptive routing and training-free fan-out synthesis system. Every request sent to `https://api.hanzo.ai/v1/chat/completions` is classified, priced against your org's serving policy, and dispatched to the tier that fits its speed, depth, and cost requirements—keeping tier ordering stable as underlying open-weight and frontier models evolve.
 
-| Model | For |
+| Model | Role |
 |---|---|
-| `enso-ultra` | the hardest problems, top-tier accuracy |
-| `enso-pro` | everyday work at frontier quality |
-| `enso-flash` | high volume, low latency, low cost |
-| `enso-auto` | let the router pick for each request |
+| `enso-auto` | Learned per-request adaptive router across tiers |
+| `enso-flash` | High volume, low latency, low cost |
+| `enso-pro` | Everyday engineering and analytical synthesis |
+| `enso-max` | Deep reasoning and training-free multi-candidate fan-out synthesis |
+| `enso-ultra` | Hardest multi-step reasoning and top-tier accuracy |
 
-Enso is a Hanzo AI original: proprietary and closed source. There is no code or weights here;
-it is served only through the Hanzo API.
+Enso 1 is proprietary and API-only: weights and routing internals are not distributed here. Authentication uses **Hanzo IAM** ([`hanzo.id`](https://hanzo.id)) or scoped API keys (`HANZO_API_KEY`; no static admin tokens).
 
 - **Model Card:** [Architecture, Benchmarks & Economics](MODEL_CARD.md) · [Hugging Face Hub](https://huggingface.co/hanzoai/enso-auto)
-- Benchmarks, measured on one harness: [hanzo.ai/models/enso](https://hanzo.ai/models/enso)
-- Docs: [docs.hanzo.ai/docs/models/enso](https://docs.hanzo.ai/docs/models/enso)
+- **White Paper:** [papers.hanzo.ai](https://papers.hanzo.ai) · [github.com/hanzoai/papers/tree/main/enso](https://github.com/hanzoai/papers/tree/main/enso)
+- **API & Docs:** [api.hanzo.ai](https://api.hanzo.ai) · [docs.hanzo.ai/docs/models/enso](https://docs.hanzo.ai/docs/models/enso) · [hanzo.ai/models/enso](https://hanzo.ai/models/enso)
+- **Hanzo Cognitive Stack (Enso 1 · Zen 1–7 · Kai 1–2 · Jin 2 · Sekai 1):**
+  - [Zen 7 Model Card (`hanzoai/zen7`)](https://github.com/hanzoai/zen7/blob/main/MODEL_CARD.md) — open-weight generation (Apache 2.0, with Zoo Labs Foundation)
+  - [Kai 1 & Kai 2 Model Card (`hanzoai/kai`)](https://github.com/hanzoai/kai/blob/main/MODEL_CARD.md) — calibrated typed decisions (`POST /v1/decisions`)
+  - [Jin 2 Model Card (`hanzoai/jin`)](https://github.com/hanzoai/jin/blob/main/MODEL_CARD.md) — bounded latent dynamics, successor to Jin 1 I-JEPA / Saccade-JEPA (`hanzo.jin.enso_advice.v1` shadow roadmap; planned Jin 2 → Sekai 1 spatial world-state integration)
 
-## Use Enso through the Hanzo API
+## Use Enso 1 through the Hanzo API
 
 ```bash
 curl https://api.hanzo.ai/v1/chat/completions \
@@ -74,4 +76,3 @@ Runnable client examples in this repository:
 [`recipes/`](recipes/): Modular, typed Rust patterns for model routing:
 - **`ModelSuitabilityRecipe`**: Single-shot classification predicting optimal model capability tier given prompt tokens, domain, and latency/cost bounds.
 - **`ConfidenceGate`**: Evaluates Kai decision margins ($\Delta = P_{(1)} - P_{(2)}$) against threshold $\tau$ for low-latency fast decisions vs. LLM escalation.
-
