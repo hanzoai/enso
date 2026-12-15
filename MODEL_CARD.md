@@ -45,17 +45,17 @@ model-index:
 
 ## 1. Role in the Hanzo Cognitive Stack
 
-Hanzo AI Research separates adaptive routing, open-weight generation, typed judgment, predictive latent dynamics, and spatial world state into five orthogonal pillars (**Enso 1 · Zen 1–7 · Kai 1–2 · Jin 2 · Sekai 1**):
+Hanzo AI Research separates adaptive routing, open-weight generation, typed judgment, predictive latent dynamics, and spatial world state into distinct models (**Enso 1**, **Zen 7**, **Kai 2**, **Jin 2**, and **Sekai 1**):
 
 | Pillar | Role | Surface / Integration |
 |---|---|---|
 | **Enso 1** ([`hanzoai/enso`](https://github.com/hanzoai/enso)) | Learned per-request adaptive routing & training-free fan-out synthesis | `POST https://api.hanzo.ai/v1/chat/completions` |
-| **Zen 1–7** ([`hanzoai/zen7`](https://github.com/hanzoai/zen7)) | Open-weight generative reasoning, coding, multimodal & edge models (Apache 2.0, with Zoo Labs Foundation) | Hosted via `api.hanzo.ai` & local via `hanzo-engine` / Hanzo Desktop |
-| **Kai 1–2** ([`hanzoai/kai`](https://github.com/hanzoai/kai)) | Calibrated typed decisions over explicit evidence (`choice`, `score`, `noul`, abstention; zero prose) | `POST https://api.hanzo.ai/v1/decisions` & embedded C ABI (`hanzod`) |
+| **Zen 7** ([`huggingface.co/zenlm`](https://huggingface.co/zenlm) · [`hanzoai/zen7`](https://github.com/hanzoai/zen7)) | Open-weight generative reasoning, coding, multimodal & edge model (Apache 2.0, with Zoo Labs Foundation) | Hosted via `api.hanzo.ai` & local via `hanzo-engine` / Hanzo Desktop |
+| **Kai 2** ([`hanzoai/kai`](https://github.com/hanzoai/kai)) | Calibrated typed decisions over explicit evidence (`choice`, `score`, `noul`, abstention; zero prose) | `POST https://api.hanzo.ai/v1/decisions` & embedded C ABI (`hanzod`) |
 | **Jin 2** ([`hanzoai/jin`](https://github.com/hanzoai/jin)) | Bounded one-step predictive latent state/transition dynamics (successor to Jin 1 I-JEPA / Saccade-JEPA) | Supplies `hanzo.jin.enso_advice.v1` as uncalibrated auxiliary features (`route_override: false`, **shadow integration roadmap**) |
 | **Sekai 1** ([`hanzo.ai/satori`](https://hanzo.ai/satori)) | Spatial world-state runtime | Planned **Jin 2 → Sekai 1** spatial world-state integration (**roadmap**) |
 
-Enso 1 routes and synthesizes generation. It does **not** replace Kai 1–2 for calibrated policy/decision gating, and it never allows an uncalibrated Jin 2 latent signal to override routing directly.
+Enso 1 routes and synthesizes generation. It does **not** replace Kai 2 for calibrated policy/decision gating, and it never allows an uncalibrated Jin 2 latent signal to override routing directly.
 
 ---
 
@@ -116,21 +116,21 @@ print(response.choices[0].message.content)
 - **Verified measurements:** The 50,000-request benchmark table in Section 3 reflects measured `enso-auto` quality, cost, TTFT, and router latency overhead against fixed-tier baselines. Tier-specific fan-out figures for `enso-max` are intentionally omitted until published with full harness receipts.
 - **Known limitations:**
   - Underlying backends behind each Enso 1 tier may be updated over time; callers requiring bit-exact single-checkpoint reproducibility should pin an explicit open-weight Zen model rather than `enso-auto`.
-  - Enso 1 optimizes generative routing and synthesis—not deterministic safety or execution authorization. Pair Enso 1 with **Kai 1–2** (`POST /v1/decisions`) and deterministic policy checks for high-stakes gating.
+  - Enso 1 optimizes generative routing and synthesis—not deterministic safety or execution authorization. Pair Enso 1 with **Kai 2** (`POST /v1/decisions`) and deterministic policy checks for high-stakes gating.
 - **Roadmap (not active in production routing):**
   - **Jin 2 → Enso 1 (`hanzo.jin.enso_advice.v1`):** Shadow-mode integration consuming bounded one-step latent state/transition features (`route_override: false`, `calibration_status: "uncalibrated"`). Promotion requires independent offline and shadow-evaluation receipts.
   - **Jin 2 → Sekai 1:** Planned spatial world-state integration connecting bounded latent transitions to Sekai 1 environment state.
 
 ---
 
-## 6. Research Papers, Sibling Model Cards & Links
+## 6. White Paper, Related Models & Links
 
-- **Enso 1 White Paper:** [papers.hanzo.ai](https://papers.hanzo.ai) · [github.com/hanzoai/papers/tree/main/enso](https://github.com/hanzoai/papers/tree/main/enso)
+- **Enso 1 White Paper:** [github.com/hanzoai/papers/blob/main/enso/main.pdf](https://github.com/hanzoai/papers/blob/main/enso/main.pdf) · [papers.hanzo.ai](https://papers.hanzo.ai)
 - **Hanzo API:** [api.hanzo.ai](https://api.hanzo.ai) (`POST https://api.hanzo.ai/v1/chat/completions`) · **IAM:** [hanzo.id](https://hanzo.id)
 - **Documentation:** [docs.hanzo.ai/docs/models/enso](https://docs.hanzo.ai/docs/models/enso)
 - **Hugging Face Hub:** [`huggingface.co/hanzoai/enso-auto`](https://huggingface.co/hanzoai/enso-auto) · **Router Space:** [`huggingface.co/spaces/hanzoai/enso-router`](https://huggingface.co/spaces/hanzoai/enso-router)
-- **Sibling Model Cards:**
-  - **Kai 1 & Kai 2 (Decision Intelligence):** [`hanzoai/kai/MODEL_CARD.md`](https://github.com/hanzoai/kai/blob/main/MODEL_CARD.md)
+- **Related Models:**
+  - **Kai 2 (Decision Intelligence):** [`hanzoai/kai/cards/kai-2.md`](https://github.com/hanzoai/kai/blob/main/cards/kai-2.md)
   - **Jin 2 (Predictive Latent Dynamics):** [`hanzoai/jin/MODEL_CARD.md`](https://github.com/hanzoai/jin/blob/main/MODEL_CARD.md)
-  - **Zen 7 (Open-Weight Reasoning & MoE):** [`hanzoai/zen7/MODEL_CARD.md`](https://github.com/hanzoai/zen7/blob/main/MODEL_CARD.md)
+  - **Zen 7 (Open-Weight Reasoning & MoE):** [`huggingface.co/zenlm`](https://huggingface.co/zenlm) · [`hanzoai/zen7/MODEL_CARD.md`](https://github.com/hanzoai/zen7/blob/main/MODEL_CARD.md)
 - **Support:** [dev@hanzo.ai](mailto:dev@hanzo.ai)

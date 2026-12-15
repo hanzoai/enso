@@ -15,12 +15,12 @@
 Enso 1 is proprietary and API-only: weights and routing internals are not distributed here. Authentication uses **Hanzo IAM** ([`hanzo.id`](https://hanzo.id)) or scoped API keys (`HANZO_API_KEY`; no static admin tokens).
 
 - **Model Card:** [Architecture, Benchmarks & Economics](MODEL_CARD.md) · [Hugging Face Hub](https://huggingface.co/hanzoai/enso-auto)
-- **White Paper:** [papers.hanzo.ai](https://papers.hanzo.ai) · [github.com/hanzoai/papers/tree/main/enso](https://github.com/hanzoai/papers/tree/main/enso)
+- **White Paper:** [Enso 1 (`enso/main.pdf`)](https://github.com/hanzoai/papers/blob/main/enso/main.pdf) · [papers.hanzo.ai](https://papers.hanzo.ai)
 - **API & Docs:** [api.hanzo.ai](https://api.hanzo.ai) · [docs.hanzo.ai/docs/models/enso](https://docs.hanzo.ai/docs/models/enso) · [hanzo.ai/models/enso](https://hanzo.ai/models/enso)
-- **Hanzo Cognitive Stack (Enso 1 · Zen 1–7 · Kai 1–2 · Jin 2 · Sekai 1):**
-  - [Zen 7 Model Card (`hanzoai/zen7`)](https://github.com/hanzoai/zen7/blob/main/MODEL_CARD.md) — open-weight generation (Apache 2.0, with Zoo Labs Foundation)
-  - [Kai 1 & Kai 2 Model Card (`hanzoai/kai`)](https://github.com/hanzoai/kai/blob/main/MODEL_CARD.md) — calibrated typed decisions (`POST /v1/decisions`)
-  - [Jin 2 Model Card (`hanzoai/jin`)](https://github.com/hanzoai/jin/blob/main/MODEL_CARD.md) — bounded latent dynamics, successor to Jin 1 I-JEPA / Saccade-JEPA (`hanzo.jin.enso_advice.v1` shadow roadmap; planned Jin 2 → Sekai 1 spatial world-state integration)
+- **Related Hanzo Models (Enso 1 · Zen 7 · Kai 2 · Jin 2 · Sekai 1):**
+  - [Zen 7 (`huggingface.co/zenlm`)](https://huggingface.co/zenlm) · [`hanzoai/zen7`](https://github.com/hanzoai/zen7/blob/main/MODEL_CARD.md) — open-weight generation (Apache 2.0, with Zoo Labs Foundation)
+  - [Kai 2 (`hanzoai/kai`)](https://github.com/hanzoai/kai/blob/main/cards/kai-2.md) — calibrated typed decisions (`POST /v1/decisions`)
+  - [Jin 2 (`hanzoai/jin`)](https://github.com/hanzoai/jin/blob/main/MODEL_CARD.md) — bounded latent dynamics, successor to Jin 1 I-JEPA / Saccade-JEPA (`hanzo.jin.enso_advice.v1` shadow roadmap; planned Jin 2 → Sekai 1 spatial world-state integration)
 
 ## Use Enso 1 through the Hanzo API
 
