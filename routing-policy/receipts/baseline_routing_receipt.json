@@ -1,0 +1,100 @@
+{
+  "suite": "enso-evidence-routing-v1",
+  "seed": 42,
+  "holdout_n": 80,
+  "evaluations": [
+    {
+      "policy": "static_rule",
+      "matched_samples": 23,
+      "ips_quality": 0.4776,
+      "ips_cost_usd": 0.6002,
+      "ips_ttc_ms": 165.88,
+      "sla_passed": false,
+      "negative_result": "EXCEEDED_COST_OR_TTC_SLA_ON_CPU_STRATUM"
+    },
+    {
+      "policy": "tiny_router_4m",
+      "matched_samples": 27,
+      "ips_quality": 0.5637,
+      "ips_cost_usd": 0.7355,
+      "ips_ttc_ms": 202.81,
+      "sla_passed": true,
+      "negative_result": null
+    },
+    {
+      "policy": "tiny_router_10m",
+      "matched_samples": 24,
+      "ips_quality": 0.5667,
+      "ips_cost_usd": 0.8087,
+      "ips_ttc_ms": 208.12,
+      "sla_passed": true,
+      "negative_result": null
+    },
+    {
+      "policy": "large_oracle_policy",
+      "matched_samples": 13,
+      "ips_quality": 0.8288,
+      "ips_cost_usd": 2.3055,
+      "ips_ttc_ms": 536.69,
+      "sla_passed": false,
+      "negative_result": "EXCEEDED_COST_OR_TTC_SLA_ON_CPU_STRATUM"
+    }
+  ],
+  "signed_candidate": {
+    "artifact": {
+      "policy": "tiny_router_10m",
+      "version": "enso-policy-v1.1",
+      "canary_pct": 10,
+      "arms": [
+        [
+          "zen7-4b",
+          "q4",
+          "mlx",
+          1,
+          false,
+          0.18,
+          45.0
+        ],
+        [
+          "zen7-14b",
+          "q4",
+          "mlx",
+          2,
+          false,
+          0.42,
+          95.0
+        ],
+        [
+          "zen7-35b-a3b",
+          "q4",
+          "gguf",
+          2,
+          false,
+          0.78,
+          160.0
+        ],
+        [
+          "zen7-35b-a3b",
+          "fp8",
+          "vllm",
+          4,
+          true,
+          1.95,
+          340.0
+        ]
+      ]
+    },
+    "hmac_sha256": "f840d35994ff33b5978f9ed8050de47823e6e2e17f5feb9b9c76d45efb09de9c"
+  },
+  "canary_promotion": {
+    "status": "PROMOTED",
+    "active_version": "enso-policy-v1.1",
+    "reason": "PASSED_IPS_QUALITY_AND_SLA_GATES"
+  },
+  "oracle_rollback": {
+    "status": "ROLLED_BACK",
+    "active_version": "enso-policy-v1.0",
+    "reason": "EXCEEDED_COST_OR_TTC_SLA_ON_CPU_STRATUM"
+  },
+  "receipt_sha256": "9ce1c7be053a9d5cd4cc0a26d471a941231c7049111948a8630fdc9e007e9fce"
+}
